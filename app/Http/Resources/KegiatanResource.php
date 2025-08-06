@@ -12,21 +12,20 @@ class KegiatanResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'uuid' => $this->uuid,
             'nama_kegiatan' => $this->nama_kegiatan,
             'ket_kegiatan' => $this->ket_kegiatan,
-            'tanggal_kegiatan' => (new \DateTime($this->tanggal_kegiatan))->format('Y-m-d'),
-            'tahapan' => $this->tahapan, // <-- TAMBAHKAN INI
-            'status_akhir' => $this->status_akhir, // <-- Tambahkan ini
-            'tanggal_penyerahan' => $this->tanggal_penyerahan ? (new \DateTime($this->tanggal_penyerahan))->format('Y-m-d') : null,
-            'sktl_penyerahan_path' => $this->sktl_penyerahan_path ? Storage::url($this->sktl_penyerahan_path) : null,
-            'sktl_path' => $this->sktl_path,
-            'sktl_url' => $this->sktl_path ? Storage::url($this->sktl_path) : null,
-            'created_at' => (new \DateTime($this->created_at))->format('d-m-Y'),
-            'proposal' => new ProposalResource($this->whenLoaded('proposal')),
+            'tanggal_kegiatan' => $this->tanggal_kegiatan,
+            'status_akhir' => $this->status_akhir,
+            'sktl_url' => $this->sktl_url,
+            'sktl_penyerahan_path' => $this->sktl_penyerahan_path,
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
             'tim' => new TimResource($this->whenLoaded('tim')),
-            'createdBy' => new UserResource($this->whenLoaded('createdBy')),
-            'dokumentasi' => DokumentasiKegiatanResource::collection($this->whenLoaded('dokumentasi')),
+            'proposal' => new ProposalResource($this->whenLoaded('proposal')),
+            'dokumentasi' => DokumentasikegiatanResource::collection($this->whenLoaded('dokumentasi')),
             'berita_acara' => new BeritaAcaraResource($this->whenLoaded('beritaAcara')),
+            'kontrak' => new KontrakResource($this->whenLoaded('kontrak')),
         ];
     }
 }

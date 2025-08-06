@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Resources\KegiatanResource;
+use App\Http\Resources\KegiatanDetailResource;
 use App\Models\Kegiatan;
 use Inertia\Inertia;
 
@@ -29,23 +30,26 @@ class ArsipController extends Controller
      * @param \App\Models\Kegiatan $kegiatan
      * @return \Inertia\Response
         */
-public function show(Kegiatan $kegiatan)
-    {
-        $kegiatan->load([
-            'proposal.pengusul',
-            'tim.users',
-            'createdBy',
-            // PERBAIKAN: Muat 'kontrak' langsung dari 'kegiatan'
-            'kontrak', 
-            'dokumentasi' => function ($query) {
-                // Hapus 'kontraks' dari sini karena sudah tidak relevan
-                $query->with(['fotos', 'kebutuhans']);
-            },
-            'beritaAcara'
-        ]);
+        public function show(Kegiatan $kegiatan)
+        {
+            // PERBAIKAN UTAMA DI SINI:
+            // Hapus query manual `where('uuid', $id)` karena Laravel sudah
+            // secara otomatis menemukan kegiatan berdasarkan 'id' melalui Route Model Binding.
+            // Cukup muat relasi yang dibutuhkan saja.
+            $kegiatan->load([
+                'proposal.pengusul',
+                'tim.users',
+                'createdBy',
+                'kontrak', 
+                'dokumentasi' => function ($query) {
+                    $query->with(['fotos', 'kebutuhans']);
+                },
+                'beritaAcara'
+            ]);
 
-        return Inertia::render('Arsip/Show', [
-            'kegiatan' => new KegiatanResource($kegiatan),
-        ]);
-    }
+            return Inertia::render('Arsip/Show', [
+                // Langsung gunakan objek $kegiatan yang sudah ditemukan oleh Laravel
+                'kegiatan' => new KegiatanResource($kegiatan),
+            ]);
+        }
 }
