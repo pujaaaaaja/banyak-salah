@@ -6,7 +6,8 @@ export default function ApprovedIndex({ auth, proposals, success }) {
     return (
         <AuthenticatedLayout
             user={auth.user}
-            header={<h2 className="font-semibold text-xl text-gray-800 leading-tight">Proposal Disetujui</h2>}
+            // PERBAIKAN: Mengubah warna teks judul menjadi putih
+            header={<h2 className="font-semibold text-xl text-white leading-tight">Proposal Disetujui</h2>}
         >
             <Head title="Proposal Disetujui" />
 
@@ -21,9 +22,8 @@ export default function ApprovedIndex({ auth, proposals, success }) {
                         <div className="p-6 text-gray-900">
                             <div className="overflow-x-auto">
                                 <table className="w-full text-sm text-left rtl:text-right text-gray-500">
-                                    <thead className="text-xs text-gray-700 uppercase bg-gray-50">
+                                    <thead className="text-xs text-white uppercase" style={{ backgroundColor: '#25335C' }}>
                                         <tr>
-                                            {/* Menyesuaikan header tabel sesuai permintaan */}
                                             <th className="px-3 py-3">Nama Proposal</th>
                                             <th className="px-3 py-3">Nama Pengusul</th>
                                             <th className="px-3 py-3">Tanggal Disetujui</th>
@@ -42,7 +42,7 @@ export default function ApprovedIndex({ auth, proposals, success }) {
                                                     {proposal.pengusul.name}
                                                 </td>
                                                 <td className="px-3 py-2">
-                                                    {new Date(proposal.updated_at).toLocaleDateString("id-ID")}
+                                                    {new Date(proposal.created_at).toLocaleDateString("id-ID")}
                                                 </td>
                                                 <td className="px-3 py-2">
                                                     <span className="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full">
@@ -50,9 +50,8 @@ export default function ApprovedIndex({ auth, proposals, success }) {
                                                     </span>
                                                 </td>
                                                 <td className="px-3 py-2 text-center">
-                                                    {/* Menambahkan link untuk melihat/mengunduh dokumen proposal */}
                                                     <a
-                                                        href={proposal.dokumen_url} // Asumsi 'dokumen_url' dikirim dari ProposalResource
+                                                        href={proposal.dokumen_url}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
                                                         className="font-medium text-blue-600 hover:underline"

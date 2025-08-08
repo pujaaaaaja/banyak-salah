@@ -38,6 +38,7 @@ class Kegiatan extends Model
     public function dokumentasi(): HasMany
     {
         return $this->hasMany(DokumentasiKegiatan::class);
+        
     }
 
     public function beritaAcara(): HasOne
